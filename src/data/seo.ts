@@ -37,9 +37,9 @@ export type PageSeo = {
 export const pageSeo: Record<string, PageSeo> = {
   home: {
     path: '/',
-    title: 'My Rare Aesthetics | Cosmetic Product Development in Pretoria',
+    title: 'My Rare Aesthetics',
     description:
-      'My Rare Aesthetics helps beauty brands with cosmetic formulation, product development, manufacturing support and consulting in Pretoria, South Africa. Start your project today.',
+      'My Rare Aesthetics helps beauty brands with cosmetic formulation, product development, manufacturing support and consulting. Start your project today.',
     keywords: [
       ...CORE_KEYWORDS,
       'cosmetic lab Pretoria',

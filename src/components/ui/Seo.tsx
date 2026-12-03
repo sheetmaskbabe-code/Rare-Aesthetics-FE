@@ -30,7 +30,7 @@ function toAbsoluteImage(image: string): string {
 
 export function Seo({
   title,
-  description = 'My Rare Aesthetics — premium cosmetic product development, clinical formulation, manufacturing coordination and consulting in Pretoria, South Africa.',
+  description = 'My Rare Aesthetics — premium cosmetic product development, clinical formulation, manufacturing coordination and consulting.',
   keywords,
   canonical,
   image = DEFAULT_OG_IMAGE,
