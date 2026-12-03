@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowUpRight, Search } from 'lucide-react';
 import { Section } from '@/components/ui/Section';
 import { Reveal } from '@/components/ui/Reveal';
 import { Seo } from '@/components/ui/Seo';
+import { pageSeo } from '@/data/seo';
 import {
   OKOA_LOGO_URL,
   okoaArticleCount,
@@ -31,8 +32,9 @@ export function OkoaArticles() {
   return (
     <>
       <Seo
-        title="OKOA Skin Articles | My Rare Aesthetics"
-        description={`Browse ${okoaArticleCount} OKOA Skin editorial guides on firming, ingredients, comparisons, and anti-aging care.`}
+        title={pageSeo.okoaArticles.title}
+        description={pageSeo.okoaArticles.description}
+        keywords={pageSeo.okoaArticles.keywords}
         breadcrumbs={[
           { name: 'Home', path: '/' },
           { name: 'Articles', path: '/articles' },

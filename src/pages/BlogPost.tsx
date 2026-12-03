@@ -4,7 +4,7 @@ import { Section } from '@/components/ui/Section';
 import { Reveal } from '@/components/ui/Reveal';
 import { Seo } from '@/components/ui/Seo';
 import { Button } from '@/components/ui/button';
-import { CORE_KEYWORDS, SITE_URL } from '@/data/seo';
+import { CORE_KEYWORDS, SITE_URL, absoluteUrl } from '@/data/seo';
 import { useContent } from '@/context/ContentContext';
 
 function renderInlineFormatting(text: string) {
@@ -138,6 +138,7 @@ export function BlogPost() {
         description={post.excerpt}
         image={post.image}
         type="article"
+        canonical={absoluteUrl(`/blog/${post.slug}`)}
         publishedTime={post.date}
         keywords={[post.title, 'cosmetic formulation blog', 'beauty insights', ...CORE_KEYWORDS]}
         breadcrumbs={[

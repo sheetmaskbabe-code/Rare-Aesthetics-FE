@@ -28,6 +28,15 @@ function toAbsoluteImage(image: string): string {
   return absoluteUrl(image.startsWith('/') ? image : `/${image}`);
 }
 
+/**
+ * Duplicate/alias routes that must canonicalize to a single source URL,
+ * so Google indexes one clean page instead of two copies.
+ */
+const CANONICAL_OVERRIDES: Record<string, string> = {
+  '/faqs': '/faq',
+  '/portfolio/products': '/products',
+};
+
 export function Seo({
   title,
   description = 'My Rare Aesthetics — premium cosmetic product development, clinical formulation, manufacturing coordination and consulting.',
@@ -44,7 +53,8 @@ export function Seo({
 }: SeoProps) {
   const location = useLocation();
   const pathname = location.pathname || '/';
-  const canonicalUrl = canonical || absoluteUrl(pathname);
+  const canonicalPath = CANONICAL_OVERRIDES[pathname] || pathname;
+  const canonicalUrl = canonical || absoluteUrl(canonicalPath);
   const absoluteImageUrl = toAbsoluteImage(image);
 
   const fullTitle = title.includes(siteConfig.brand)
@@ -196,8 +206,10 @@ export function Seo({
       <meta property="og:description" content={description} />
       <meta property="og:image" content={absoluteImageUrl} />
       <meta property="og:image:secure_url" content={absoluteImageUrl} />
-      <meta property="og:image:alt" content={fullTitle} />
       <meta property="og:image:type" content="image/png" />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+      <meta property="og:image:alt" content={fullTitle} />
       <meta property="og:site_name" content={siteConfig.brand} />
       <meta property="og:locale" content="en_ZA" />
       <meta property="og:locale:alternate" content="en_US" />

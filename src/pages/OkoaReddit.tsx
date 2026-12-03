@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowUpRight, ExternalLink } from 'lucide-react';
 import { Section } from '@/components/ui/Section';
 import { Reveal } from '@/components/ui/Reveal';
 import { Seo } from '@/components/ui/Seo';
+import { pageSeo } from '@/data/seo';
 import {
   OKOA_BRAND_LOGO_URL,
   OKOA_REDDIT_HUB_PATH,
@@ -16,8 +17,9 @@ export function OkoaReddit() {
   return (
     <>
       <Seo
-        title="OKOASkin on Reddit | My Rare Aesthetics"
-        description={`Read ${okoaRedditPostCount} featured posts from r/OKOASkin — formulation notes, menopause skin, and dark spot science.`}
+        title={pageSeo.okoaReddit.title}
+        description={pageSeo.okoaReddit.description}
+        keywords={pageSeo.okoaReddit.keywords}
         breadcrumbs={[
           { name: 'Home', path: '/' },
           { name: 'Articles', path: '/articles' },

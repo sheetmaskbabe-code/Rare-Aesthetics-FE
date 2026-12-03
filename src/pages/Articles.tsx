@@ -187,9 +187,9 @@ export function Articles() {
   return (
     <>
       <Seo
-        title="Articles & Editorial Notes | My Rare Aesthetics"
-        description="Explore research notes, cosmetic chemistry analysis, and formulation insights from My Rare Aesthetics."
-        keywords={pageSeo.blog.keywords}
+        title={pageSeo.articles.title}
+        description={pageSeo.articles.description}
+        keywords={pageSeo.articles.keywords}
         breadcrumbs={[
           { name: 'Home', path: '/' },
           { name: 'Articles', path: '/articles' },

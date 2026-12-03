@@ -1,4 +1,5 @@
 import { services } from '@/data/services';
+import { defaultBlogPosts } from '@/data/blog';
 
 /** Canonical production site (matches live Vercel / custom domain) */
 export const SITE_URL = 'https://www.rareaestheticsgroup.com';
@@ -159,6 +160,48 @@ export const pageSeo: Record<string, PageSeo> = {
     changefreq: 'weekly',
     type: 'website',
   },
+  articles: {
+    path: '/articles',
+    title: 'Articles & Editorial Notes | My Rare Aesthetics',
+    description:
+      'Explore research notes, cosmetic chemistry analysis and formulation insights from My Rare Aesthetics.',
+    keywords: [
+      'cosmetic formulation articles',
+      'beauty science editorial',
+      'cosmetic chemistry analysis',
+      ...CORE_KEYWORDS,
+    ],
+    priority: 0.85,
+    changefreq: 'weekly',
+  },
+  okoaArticles: {
+    path: '/articles/okoaskin',
+    title: 'OKOA Skin Articles | My Rare Aesthetics',
+    description:
+      'Browse OKOA Skin editorial guides on firming, ingredients, comparisons and anti-aging care.',
+    keywords: [
+      'OKOA Skin articles',
+      'OKOA Skin guides',
+      'firming skincare editorial',
+      ...CORE_KEYWORDS,
+    ],
+    priority: 0.7,
+    changefreq: 'weekly',
+  },
+  okoaReddit: {
+    path: '/articles/okoaskin-reddit',
+    title: 'OKOASkin on Reddit | My Rare Aesthetics',
+    description:
+      'Featured posts from r/OKOASkin — formulation notes, menopause skin and dark spot science.',
+    keywords: [
+      'OKOASkin Reddit',
+      'r/OKOASkin posts',
+      'menopause skin discussion',
+      ...CORE_KEYWORDS,
+    ],
+    priority: 0.6,
+    changefreq: 'weekly',
+  },
   faq: {
     path: '/faq',
     title: 'FAQ | Cosmetic Development Questions | My Rare Aesthetics',
@@ -278,12 +321,13 @@ export function getSitemapEntries(): Array<{
     });
   }
 
-  // FAQ alias
-  entries.push({
-    loc: absoluteUrl('/faqs'),
-    changefreq: 'monthly',
-    priority: 0.6,
-  });
+  for (const post of defaultBlogPosts.filter((p) => p.published)) {
+    entries.push({
+      loc: absoluteUrl(`/blog/${post.slug}`),
+      changefreq: 'monthly',
+      priority: 0.7,
+    });
+  }
 
   return entries;
 }
